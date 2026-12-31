@@ -1,0 +1,53 @@
+venv/
+.env
+memoria.json
+__pycache__/
+*.mp3
+.venv/
+
+visor/node_modules/
+
+hilo_sora.json
+preferencias_sora.json
+
+# Datos privados de la memoria local
+memoria.json.bak
+memoria.sqlite3*
+habilidades_sora.sqlite3*
+/.integraciones/
+
+# Acceso local de Google
+/credentials.json
+/token.json
+client_secret*.json
+
+# Estado local y copias de trabajo
+/.env.*
+!/.env.example
+/*.json
+/*.json.bak
+/*.sqlite3*
+*.log
+*.bak
+*~
+/respaldos/
+/musica_discord/
+/.aws/
+/.playwright-mcp/
+/.vscode/
+/.codex/
+/.agents/
+/graphify-out/
+.pytest_cache/
+*.py[cod]
+
+/dist/
+
+# Adaptación histórica no comercial, excluida de la distribución
+/aportes/jarvis_nc.py
+
+/.sora.lock
+/descargas/
+
+/visor/gestos/
+/venv_codigo/

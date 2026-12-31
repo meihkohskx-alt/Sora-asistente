@@ -2,6 +2,6 @@
 
 ## Pruebas realizadas y limitaciones
 
-- [ ] Ejecuté `bash verificar.sh`.
+- [ ] Ejecuté las pruebas de cada edición afectada según el README.
 - [ ] Revisé permisos, cancelación y datos privados.
 - [ ] Actualicé documentación, atribuciones y licencias cuando corresponde.

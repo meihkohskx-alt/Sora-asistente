@@ -1,0 +1,53 @@
+# Sora para Windows 11 x64 con CPython 3.13
+SpeechRecognition
+PyAudio==0.2.14
+edge-tts
+pygame==2.6.1
+python-dotenv
+requests
+pyperclip
+pillow
+opencv-python
+numpy
+psutil
+google-genai
+google-api-python-client
+google-auth
+google-auth-httplib2
+google-auth-oauthlib
+playwright
+yt-dlp
+ytmusicapi
+python-docx
+python-pptx
+openpyxl
+reportlab
+EbookLib
+
+websockets
+
+# Voz local, modelos en .venv/share/sora (docs/voz.md)
+onnxruntime
+vosk==0.3.45
+
+# Cliente MCP local por stdio
+mcp
+
+# Integraciones del panel. La recepción de voz se instala por separado.
+discord.py[voice]
+davey
+obsws-python
+
+# Escritorio, audio y visor
+pywin32
+pywinauto
+pyvda>=0.5
+pycaw>=20251023
+screen-brightness-control
+keyring
+PyQt6
+PyQt6-WebEngine
+tzdata
+uv
+chess
+qrcode

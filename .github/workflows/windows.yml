@@ -1,0 +1,45 @@
+name: Sora para Windows
+on:
+  workflow_dispatch:
+  push:
+    paths: ['windows/**', '.github/workflows/windows.yml']
+  pull_request:
+    paths: ['windows/**', '.github/workflows/windows.yml']
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: windows
+        shell: cmd
+    env:
+      PYTHONUTF8: '1'
+      SDL_AUDIODRIVER: dummy
+      SORA_MICROFONO_INICIO: '0'
+      SORA_VOZ_INICIO: '0'
+      SORA_MODULO_STEAM: '0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m venv .venv
+      - run: call Instalar-Sora.cmd --prueba
+      - run: node visor/prueba-arkit.mjs
+      - run: node visor/prueba-baile.mjs
+      - run: .venv\Scripts\python.exe -m unittest -v test_windows
+      - run: .venv\Scripts\python.exe -c "import configurar_sora as c; t=c.tk.Tk(); c.Panel(t,{},{}); t.update(); t.destroy()"
+      - run: |
+          set SORA_MODO=1
+          .venv\Scripts\python.exe -c "import sora; w=sora.ui.ventana; w.update(); assert w.winfo_exists(); w.destroy()"
+      - run: |
+          set SORA_MODO=3
+          .venv\Scripts\python.exe -c "import sora; assert sora.MODO_AVATAR == '3' and isinstance(sora.ui, sora.modulo_vrm.PanelSora)"

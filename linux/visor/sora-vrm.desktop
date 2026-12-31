@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Sora
+Comment=Asistente de escritorio con avatar 3D
+Exec=/usr/bin/bash -c "cd -- \\"\\$(dirname -- \\"\\$1\\")/..\\" && exec .venv/bin/python sora.py 3" sora %k
+Icon=applications-multimedia
+Terminal=false
+Categories=Utility;
+StartupWMClass=sora-vrm

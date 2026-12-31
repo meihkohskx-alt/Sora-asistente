@@ -1,0 +1,4 @@
+*.cmd text eol=crlf
+recursos/openani/** -text
+*.vrm binary
+*.vrma binary

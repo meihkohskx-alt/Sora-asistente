@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<title>Sora VRM</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;color:#f5f2ff;font:15px system-ui;background:#191822;height:100vh;padding:0 14px 14px;display:grid;grid-template-rows:50px minmax(0,1fr) clamp(130px,23vh,222px) 52px;gap:10px}
+header,.tools,form,#signal,button{display:flex;align-items:center}
+header{gap:10px;padding:6px 3px 0;font-weight:600;user-select:none}
+header b{letter-spacing:2px;font-size:16px}
+header span{font-weight:400;color:#c1bcd2;font-size:13px}
+i{width:9px;height:9px;border-radius:50%;background:#b295ff;box-shadow:0 0 14px #af8bf9}
+button{background:none;border:0;color:#ddd6ef;cursor:pointer;justify-content:center;border-radius:12px;width:37px;height:37px;padding:0}
+button:hover{background:#ffffff18;color:white}
+button:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true],#send{background:#825bcc;color:white}
+svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.75;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.tools{margin-left:auto;gap:4px}
+#openani{width:92px;font:600 12px system-ui;border:1px solid #74668a;gap:5px}
+#openani[hidden]{display:none}
+#openani[data-estado=cargando]{background:#503e75}
+#openani[data-estado=error]{color:#ffbabc}
+#stage{position:relative;overflow:hidden;border-radius:17px;background:#312b48;isolation:isolate}
+#stage:before,#stage:after{content:"";position:absolute;left:50%;top:49%;transform:translate(-50%,-50%);width:68%;aspect-ratio:1;border:1px solid #b49af045;border-radius:50%;z-index:-1}
+#stage:after{width:74%;border-style:dashed;opacity:.55}
+canvas{display:block}
+#estado{position:absolute;inset:40% 10% auto;text-align:center;background:#211e32;border-radius:10px;padding:12px}
+#signal,#zoom{position:absolute;bottom:12px;background:#1b172be8;border:1px solid #ffffff20;backdrop-filter:blur(8px)}
+#signal{left:12px;gap:9px;padding:8px 13px;border-radius:24px;font-size:13px}
+#zoom{right:12px}
+#chat{background:#272432;border-radius:15px;padding:14px 17px;overflow:auto;scrollbar-width:thin;scrollbar-color:#706384 transparent}
+article+article{margin-top:13px;border-top:1px solid #ffffff14;padding-top:11px}
+article b{font-size:13px;color:#c8adff}
+article.tu b{color:#97dddf}
+p{margin:4px 0 0;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+form{background:#262432;padding:6px;gap:5px;border-radius:15px;border:1px solid #464055}
+form:focus-within{border-color:#a788e6}
+input{flex:1;min-width:0;font:inherit;border:none;outline:none;color:inherit;background:none;padding:0 8px}
+input::placeholder{color:#b1abc2}
+#micro[aria-pressed=false],#voz[aria-pressed=false]{color:#ff99ac}
+body.claro,body.claro #stage{background:transparent}
+.claro #stage:before,.claro #stage:after{display:none}
+.claro header{background:#191822ed;border-radius:14px;padding:0 10px}
+.claro #chat{background:#272432ea}
+@media(max-width:450px){header span{display:none}body{padding:0 8px 8px;gap:6px}}
+#emocion,#gesto{position:absolute;top:12px;left:12px;color:#eee9fd;background:#1b172be8;border:1px solid #ffffff29;border-radius:12px;font:13px system-ui;padding:7px 9px;cursor:pointer;color-scheme:dark}
+i{transition:background .3s,box-shadow .3s}
+body[data-fase] i{background:var(--tono,#b295ff);box-shadow:0 0 12px var(--tono,#b295ff)}
+body[data-fase="escuchando"]{--tono:#71e1ce}
+body[data-fase="pensando"]{--tono:#ffc883}
+body[data-fase="hablando"]{--tono:#ca9bff}
+body[data-fase="pensando"] #signal i{animation:pulso 1.3s ease-in-out infinite alternate}
+@keyframes pulso{to{opacity:.35}}
+#gesto{left:auto;right:12px;width:100px}
+#avisoGesto{position:absolute;top:55px;left:8%;right:8%;padding:10px;border-radius:10px;background:#211e32;font-size:13px;text-align:center}
+#preferencias{color-scheme:dark;width:calc(100% - 32px);max-width:580px;height:calc(100% - 88px);margin:58px auto auto;padding:18px;color:#faf8ff;background:#201d2c;border:1px solid #54486f;border-radius:20px;font-size:14px}
+#preferencias[open]{display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto auto;gap:12px}
+#preferencias::backdrop{background:#100d1cca}
+.banda,#grupos,#campos label{display:flex;align-items:center;gap:6px}
+#preferencias h2{font-size:20px;margin:0 auto 0 0}
+#preferencias button{width:auto;padding:0 12px;font:600 13px system-ui;border-radius:10px}
+#preferencias :focus-visible{outline:2px solid #b89aff;outline-offset:-2px}
+#grupos{flex-wrap:wrap;gap:3px;justify-content:space-evenly}
+#grupos button{height:31px;padding:0 8px;flex:1 0 22%}
+#preferencias input:not([type=checkbox]),#preferencias select{background:#161420;border:1px solid #514762;padding:8px 10px;color:inherit;font:inherit;border-radius:9px;flex:none}
+#campos{overflow:auto;scrollbar-width:thin;scrollbar-color:#726393 transparent}
+#campos label{background:#2d283b;padding:12px 14px;gap:10px;min-height:53px;border-radius:11px;margin-bottom:5px}
+#preferencias .abrirCuenta{background:#2d283b;width:100%;min-height:60px;height:auto;padding:12px 14px;margin-bottom:5px;text-align:left;gap:10px}
+#preferencias .abrirCuenta:hover{background:#42365a}
+#campos .abrirCuenta small{font-weight:400}
+#campos .esencial{background:#292537;padding:10px 14px;border-radius:11px;margin-bottom:5px;color:#cdbaff}
+#campos p{line-height:1.45;margin:8px 0}
+#campos>button:not(.abrirCuenta){background:#463763;margin-bottom:9px}
+#campos span{flex:1}
+#campos label.cuentas{display:block}
+#campos textarea{display:block;box-sizing:border-box;width:100%;margin-top:9px;resize:vertical;background:#161420;color:inherit;font:inherit;line-height:1.5;padding:9px 10px;border:1px solid #514762;border-radius:9px;user-select:text}
+#campos small{display:block;color:#c4badb;margin-top:5px;line-height:1.4;font-size:12px}
+#campos input[type=text]{width:125px}
+#campos input[type=number]{width:82px}
+#campos input[type=checkbox]{appearance:none;flex:none;width:40px;height:23px;border-radius:15px;background:#60586f;cursor:pointer;margin:0;padding:3px}
+#campos input[type=checkbox]:before{display:block;content:"";width:17px;height:17px;background:white;border-radius:50%}
+#campos input:checked:before{transform:translateX(17px)}
+#campos input:checked,#guardarConfig{background:#8860dc;color:white}
+#avisoConfig{color:#cdbaff;font-size:13px;min-height:18px}
+#restaurar{margin-right:auto}
+@media(max-width:485px){header span{display:none}#preferencias{padding:10px;gap:6px}#preferencias button{padding:0 6px}#campos label{flex-wrap:wrap}#campos span{min-width:105px}}
+#tarea:not([hidden]){display:flex;align-items:center;position:absolute;bottom:59px;left:12px;right:12px;gap:6px;padding:5px 8px 5px 14px;background:#201a32f7;border:1px solid #736094;border-radius:14px;font-size:13px}
+#tarea span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#tarea button{width:auto;height:30px;padding:0 9px;background:#48356c;font:600 12px system-ui}
+#tarea button:last-child{background:#592e48;color:#ffd5e7}
+</style>
+<script type="importmap">
+{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/","@pixiv/three-vrm":"./node_modules/@pixiv/three-vrm/lib/three-vrm.module.js"}}
+</script>
+<header>
+<i></i><b>SORA</b><span>Asistente virtual</span>
+<div class="tools">
+<button id="openani" hidden aria-pressed="false" title="Activar movimiento corporal OpenANI-1">OpenANI</button>
+<button id="ajustes" title="Configuración de Sora" aria-label="Configuración de Sora" aria-haspopup="dialog" disabled><svg viewBox="0 0 24 24"><path d="M10 2h4l.6 2.6 2.3 1.3 2.5-.7 2 3.5-1.9 1.9v2.8l1.9 1.9-2 3.5-2.5-.7-2.3 1.3L14 22h-4l-.6-2.6-2.3-1.3-2.5.7-2-3.5 1.9-1.9v-2.8L2.6 8.7l2-3.5 2.5.7 2.3-1.3Z"/><circle cx="12" cy="12" r="3.5"/></svg></button>
+<button id="fondo" title="Alternar fondo transparente" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+<button id="cerrar" title="Cerrar Sora"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6"/></svg></button>
+</div></header>
+<section id="stage">
+<select id="emocion" title="Expresión de Sora" aria-label="Expresión de Sora">
+<option value="auto">Automática</option>
+<option value="neutral">Neutral</option>
+<option value="happy">Alegría</option>
+<option value="relaxed">Calma</option>
+<option value="surprised">Sorpresa</option>
+<option value="sad">Tristeza</option>
+<option value="serious">Seriedad</option>
+<option value="angry">Enojo</option>
+</select>
+<select id="gesto" aria-label="Gestos y animaciones" disabled>
+<option value="" disabled selected>Gestos</option>
+<option value="saludar">Saludar</option>
+<option value="asentir">Asentir</option>
+<option value="negar">Negar</option>
+<option value="reverencia">Reverencia</option>
+<option value="reir">Reír</option>
+<option value="guino" hidden>Guiñar un ojo</option>
+<option value="lengua" hidden>Sacar la lengua</option>
+<option value="curiosidad">Curiosidad</option>
+<option value="sorpresa">Sorpresa</option>
+<option value="explicar">Explicar</option>
+<option value="abrir">Abrir .vrma…</option>
+<option value="local" hidden>Repetir archivo</option>
+<option value="detener">Detener</option>
+<option value="baile">Desactivar baile con música</option>
+<option value="auto">Desactivar automáticos</option>
+</select>
+<input id="archivo" type="file" accept=".vrma" hidden>
+<div id="avisoGesto" role="alert" hidden></div>
+<div id="estado">Cargando Sora…</div>
+<div id="tarea" hidden><span role="status"></span><button id="pasoTarea">Detalles</button><button id="pararTarea">Cancelar</button></div>
+<div id="signal" role="status"><i></i><span>Conectando…</span></div>
+<button id="zoom" title="Alternar cuerpo completo y retrato"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+</section>
+<section id="chat" role="log" aria-label="Conversación"></section>
+<form>
+<button type="button" id="voz" title="Voz en próximas respuestas" disabled><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q6 7 0 14"/></svg></button>
+<button type="button" id="micro" title="Activar o pausar micrófono" disabled><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-3 0h6"/></svg></button>
+<input id="texto" placeholder="Escríbele a Sora…" aria-label="Mensaje" maxlength="4000" autocomplete="off" disabled>
+<button id="send" title="Enviar" disabled><svg viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7"/></svg></button>
+</form>
+<dialog id="preferencias" aria-labelledby="tituloConfig">
+<div class="banda"><h2 id="tituloConfig">Configuración de Sora</h2><button id="salirConfig" aria-label="Cerrar configuración">✕</button></div>
+<input id="buscarConfig" type="search" placeholder="Buscar un ajuste…" aria-label="Buscar un ajuste">
+<nav id="grupos" aria-label="Secciones"></nav>
+<div id="campos"></div>
+<div id="avisoConfig" role="status"></div>
+<div class="banda"><button id="restaurar" title="Recuperar valores de inicio sin preferencias del menú">Restablecer</button>
+<button id="cancelarConfig">Cancelar</button><button id="guardarConfig">Guardar</button></div>
+</dialog>
+<script type="module" src="./avatar.js"></script>
+</html>
