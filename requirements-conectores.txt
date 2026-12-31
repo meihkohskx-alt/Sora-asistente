@@ -1,0 +1,14 @@
+# Opcionales, se pueden instalar individualmente
+faster-whisper
+manga-ocr
+argostranslate
+obsws-python
+apprise
+discord.py[voice]==2.7.1
+# discord.py 2.7.1 usa la activación automática de claves de la serie 0.1.
+davey==0.1.7
+pypresence
+python-kasa
+tinytuya
+chess
+mcp-server-time

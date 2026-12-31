@@ -1,0 +1,6 @@
+discord.py[voice]==2.7.1
+# discord.py 2.7.1 usa la activación automática de claves de la serie 0.1.
+davey==0.1.7
+git+https://github.com/Boschaynamo/discord-ext-voice-recv-dave.git@f19aff9e5832d79dd93c192edef9e251f549ebe4
+faster-whisper
+edge-tts

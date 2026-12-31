@@ -1,0 +1,25 @@
+name: Pruebas de Sora
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  pruebas:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y portaudio19-dev ffmpeg libgl1 libegl1 libpulse0 espeak-ng python3-tk
+          python -m venv .venv
+          .venv/bin/python -m pip install -r requirements.txt
+          npm ci --ignore-scripts --prefix visor
+      - run: bash verificar.sh

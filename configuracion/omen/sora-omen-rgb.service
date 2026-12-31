@@ -1,0 +1,18 @@
+[Unit]
+Description=Teclado RGB OMEN de Sora (placa 88FF)
+After=systemd-modules-load.service systemd-udev-trigger.service
+Before=display-manager.service
+ConditionPathExists=/sys/class/dmi/id/board_name
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/sora-omen-rgb
+RemainAfterExit=yes
+TimeoutStartSec=60
+ProtectHome=yes
+ProtectSystem=full
+PrivateTmp=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Instalar y configurar Sora
+Comment=Preparar el entorno y abrir el asistente
+Exec=/usr/bin/bash -c "cd -- \\"\\$(dirname -- \\"\\$1\\")\\" && exec bash instalar.sh" sora %k
+Terminal=true
+Icon=preferences-system
+Categories=Utility;

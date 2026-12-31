@@ -1,0 +1,37 @@
+#!/usr/bin/bash
+# Archivo instalado por root. No se ejecuta código del proyecto al arrancar.
+set -euo pipefail
+export PATH=/usr/bin
+zonas=/sys/devices/platform/omen-rgb-keyboard/rgb_zones
+[[ $(< /sys/class/dmi/id/board_name) == 88FF ]] || exit 0
+usuario=${SORA_OMEN_USUARIO:?Configura la cuenta local en la unidad de systemd}
+[[ $usuario =~ ^[a-z_][a-z0-9_-]*$ ]] || exit 1
+uid=$(id -u -- "$usuario") || exit 1
+[[ $uid -gt 0 ]] || exit 1
+if [[ ! -d $zonas ]]; then
+    # Si el kernel cambia, conservar HP hasta disponer de un módulo compatible.
+    if ! version=$(modinfo -F vermagic omen_rgb_keyboard 2>/dev/null) ||
+       [[ ${version%% *} != "$(uname -r)" ]] ||
+       [[ $(modinfo -F srcversion omen_rgb_keyboard) != CBD8128173E8166EA981314 ]]; then
+        echo 'No hay un controlador OMEN verificado para este kernel. Se conserva HP.'
+        exit 0
+    fi
+    if [[ -d /sys/module/hp_wmi ]]; then
+        [[ $(< /sys/module/hp_wmi/refcnt) == 0 ]] || exit 1
+        rmmod hp_wmi
+    fi
+    recuperar_hp() {
+        if [[ -d /sys/module/omen_rgb_keyboard ]]; then
+            rmmod omen_rgb_keyboard || return 1
+        fi
+        modprobe hp_wmi
+    }
+    trap recuperar_hp EXIT
+    modprobe omen_rgb_keyboard lighting_on_boot=0
+fi
+for zona in "$zonas"/zone0{0..3}; do
+    [[ -f $zona && $(< "$zona") =~ ^#[[:xdigit:]]{6}$ ]]
+done
+# Solo los controles de iluminación. Los perfiles térmicos conservan sus permisos.
+chown "$uid" "$zonas"/{zone00,zone01,zone02,zone03,lighting,brightness,animation_mode}
+trap - EXIT

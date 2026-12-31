@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Sora · Inicio y ajustes
+Comment=Configurar o iniciar el asistente
+Exec=/usr/bin/bash -c "cd -- \\"\\$(dirname -- \\"\\$1\\")\\" && exec bash instalar.sh --menu" sora %k
+Terminal=false
+Icon=preferences-system
+Categories=Utility;
