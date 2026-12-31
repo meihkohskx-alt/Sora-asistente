@@ -38,7 +38,8 @@ class Telegram(unittest.TestCase):
             self.assertEqual(dotenv_values(enlace.ENV)["SORA_TELEGRAM_ID"], "123")
             self.assertEqual(enlace.ENV.stat().st_mode & 0o777, 0o600)
 
-    def test_captura_natural(self):
+    @patch("modulo_agente.shutil.which", return_value="/usr/bin/grim")
+    def test_captura_natural(self, buscar):
         with patch.dict(ia.HABILIDADES, {"captura_pantalla":{}}), patch.object(self.bot,"_adjunto") as enviar, patch.object(ia,"entender",side_effect=AssertionError):
             for orden in ("Sora mándame una captura de pantalla de lo que se está haciendo ahora en la pc",
                           "Sora envía una captura de pantalla"):
@@ -47,6 +48,15 @@ class Telegram(unittest.TestCase):
                 self.bot.comando("sí")
                 enviar.assert_called_once_with("captura_pantalla", {})
                 enviar.reset_mock()
+            buscar.assert_any_call("grim")
+
+    @patch("modulo_agente.shutil.which", return_value=None)
+    def test_captura_sin_grim(self, buscar):
+        with patch.dict(ia.HABILIDADES, {"captura_pantalla": {}}), patch.object(self.bot, "_adjunto") as enviar:
+            self.assertIn("Confirmas", self.bot.comando("/captura"))
+            self.assertIn("grim", self.bot.comando("sí"))
+            buscar.assert_any_call("grim")
+            enviar.assert_not_called()
 
     def test_captura_caduca(self):
         with patch.dict(ia.HABILIDADES, {"captura_pantalla":{}}), patch.object(self.bot,"_adjunto") as subir:
