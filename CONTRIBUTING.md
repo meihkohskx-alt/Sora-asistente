@@ -1,6 +1,6 @@
 # Colaborar con Sora
 
-Usa una copia limpia sin `.env`, cuentas ni documentos personales. Con Python 3.14, Tk, cabeceras de PortAudio, FFmpeg, Node.js 22 y npm, prepara el entorno desde la raíz.
+Usa una copia limpia sin `.env`, cuentas ni documentos personales. Con Python 3.14, Tk, cabeceras de PortAudio, Poppler (`poppler-utils` en Ubuntu), FFmpeg, Node.js 22 y npm, prepara el entorno desde la raíz.
 
 ```bash
 python3 -m venv .venv

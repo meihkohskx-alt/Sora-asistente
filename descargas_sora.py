@@ -65,7 +65,7 @@ PAQUETES = {
 # Nombres fijos. La interfaz muestra la lista completa y requiere confirmación.
 SISTEMA = {
     "Multimedia y escritorio": "grim slurp wl-clipboard playerctl brightnessctl ydotool mpv yt-dlp xdg-utils xdg-user-dirs hyprsunset espeak-ng ffmpeg libsecret git opus chromium".split(),
-    "Documentos y OCR": "libreoffice-fresh pandoc-cli tesseract tesseract-data-spa".split(),
+    "Documentos y OCR": "libreoffice-fresh pandoc-cli poppler tesseract tesseract-data-spa".split(),
     "Dispositivos y archivos": "kdeconnect openrgb localsend czkawka-cli".split(),
     "Estudio y vídeo": "blender krita obs-studio gpu-screen-recorder".split(),
 }
