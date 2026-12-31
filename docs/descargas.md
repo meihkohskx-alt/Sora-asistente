@@ -1,6 +1,6 @@
 # Preparar Sora en otra computadora
 
-En Linux x86-64, descomprime el proyecto en su ubicación definitiva. Abre `Instalar-Sora.desktop` o ejecuta `bash instalar.sh`. El instalador prepara el entorno básico. Necesitas conexión y los requisitos del sistema indicados por el instalador.
+En Linux x86-64, clona el repositorio en su ubicación definitiva siguiendo la [guía de instalación](../README.md#instalacion). Abre `Instalar-Sora.desktop` o ejecuta `bash instalar.sh`. El instalador prepara el entorno básico. Necesitas conexión y los requisitos del sistema indicados por el instalador.
 
 1. En **Configuración → Descargas** pulsa **Completa** y luego **Instalar selección**. Revisa la estimación de espacio antes de confirmar. Reserva unos 15 GiB para los componentes y sus cachés, además del espacio de las aplicaciones del sistema. **Básica** desmarca los extras y conserva lo ya instalado.
 2. Los 14 componentes cubren Vosk y Silero, Whisper base y small, Manga OCR, traducción Argos, movimiento OpenANI, Stockfish, ActivityWatch, Screenpipe, servidores MCP de Blender, hora y Playwright, dispositivos y notificaciones, llamadas de Discord y Chromium. Para las llamadas instala Git primero. Para funciones que abren el navegador del escritorio instala también Chromium del sistema o usa un navegador compatible. Puedes detener el proceso entre componentes y reintentar los pendientes. Un corte de red puede obligar a repetir una descarga.

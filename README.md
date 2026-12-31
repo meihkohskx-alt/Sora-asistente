@@ -17,7 +17,7 @@ Pídele a Sora que te avise en diez minutos, busque una idea que guardaste o con
 
 ### Antes de empezar
 
-Usa una sesión gráfica, una carpeta tuya con permisos de escritura y conexión a internet. Necesitas **Bash, Git y Python 3.14** con `venv` y `pip`. Para instalar desde ZIP puedes prescindir de Git al principio. Algunas extensiones, como las llamadas de Discord, lo necesitan después.
+Usa una sesión gráfica, una carpeta tuya con permisos de escritura y conexión a internet. Necesitas **Bash, Git y Python 3.14** con `venv` y `pip`.
 
 En un sistema con `pacman` y `sudo`, si te faltan las herramientas básicas, abre una terminal y ejecuta lo siguiente.
 
@@ -29,7 +29,7 @@ git --version
 
 Ejecuta el resto con **tu usuario habitual**. Solo los paquetes del sistema requieren autorización de administrador. Lee el [instalador](instalar.sh) antes de aceptar cambios.
 
-### Opción A · Clonar y abrir la configuración
+### Clonar y abrir la configuración
 
 Copia el bloque completo en una terminal Bash. Git descargará Sora en `~/Sora-app` y el instalador abrirá el panel de configuración.
 
@@ -41,11 +41,7 @@ bash instalar.sh
 
 Si esa carpeta ya contiene archivos, elige otra vacía y adapta las rutas siguientes. Para una instalación existente, consulta [cómo actualizar](#actualizar).
 
-### Opción B · Descargar un ZIP
-
-1. En GitHub, pulsa **Code → Download ZIP** para descargar una copia del repositorio.
-2. Extrae el contenido en una ubicación definitiva. Abre la carpeta que contiene `sora.py` e `instalar.sh`. Conserva juntos los archivos y subdirectorios.
-3. Abre **Instalar-Sora.desktop**. Si tu escritorio bloquea el lanzador, abre una terminal en esa carpeta y ejecuta `bash instalar.sh`.
+Si ya tienes el repositorio en tu equipo, también puedes abrir **Instalar-Sora.desktop** desde la carpeta del proyecto.
 
 ### Qué hace el instalador
 
@@ -136,7 +132,7 @@ Las órdenes directas en español cubren una parte de las funciones sin IA. Para
 | Sistema | Procesos, RAM, volumen, brillo, teclado, filtro de luz, bloqueo, suspensión, apagado, papelera y paquetes | «¿Cuánta memoria RAM estoy usando?» |
 | Proyectos y programación | Crear carpetas y archivos, buscar símbolos, explicar, generar, editar, reparar, deshacer y ejecutar código, guardar versiones y gestionar dependencias | «Busca símbolo iniciar» en un proyecto abierto |
 | Terminal | Proponer y ejecutar comandos, mostrar una terminal, consultar historial y trabajos | Revisa siempre el comando completo y su carpeta |
-| [Documentos y tablas](docs/integraciones.md) | Crear documentos, leer PDF, convertir páginas, procesar CSV, Excel y JSON, inspeccionar ZIP y localizar duplicados | «Convierte las páginas 2 a 4 de apuntes.pdf a imágenes PNG» |
+| [Documentos y tablas](docs/integraciones.md) | Crear documentos, leer PDF, convertir páginas, procesar CSV, Excel y JSON, inspeccionar archivos comprimidos y localizar duplicados | «Convierte las páginas 2 a 4 de apuntes.pdf a imágenes PNG» |
 | Imagen, vídeo y fondos | Crear o editar imágenes, redimensionar, comprimir, editar vídeo, cambiar fondos, automatizar rotación y consultar colores | «Redimensiona foto.png a 640 px» |
 | Web e investigación | Buscar y abrir páginas, guardar copias PDF o PNG, consultar ChatGPT en navegador, Wikipedia, clima, noticias, NASA y Hacker News | «Pronóstico en Mérida» |
 | Google | Leer y buscar correo, preparar borradores, consultar y gestionar eventos, resumir el día, buscar archivos y crear documentos en Drive | «Busca en Gmail subject:escuela» |
@@ -333,13 +329,13 @@ Ejecuta los comandos de esta tabla desde la carpeta que contiene `sora.py`. Si u
 <a id="actualizar"></a>
 ## 8. Actualizar, probar y colaborar
 
-Antes de actualizar, cierra Sora y guarda una copia privada de los datos importantes. Si clonaste el repositorio, revisa tus cambios locales con `git status --short`. Si tienes modificaciones propias, consérvalas antes de continuar. Desde la carpeta del proyecto, ejecuta lo siguiente.
+Antes de actualizar, cierra Sora y guarda una copia privada de los datos importantes. Revisa tus cambios locales con `git status --short`. Si tienes modificaciones propias, consérvalas antes de continuar. Desde la carpeta del proyecto, ejecuta lo siguiente.
 
 ```bash
 git pull --ff-only && bash instalar.sh
 ```
 
-Si instalaste desde ZIP, extrae la nueva versión en otra carpeta y vuelve a ejecutar el instalador. Los entornos virtuales dependen de su ruta. **Diagnóstico** permite exportar e importar preferencias de voz, avatar y conversación. Las cuentas, los permisos y los datos privados se gestionan por separado.
+**Diagnóstico** permite exportar e importar preferencias de voz, avatar y conversación. Las cuentas, los permisos y los datos privados se gestionan por separado.
 
 Para comprobar una copia de desarrollo sin credenciales, prepara el entorno según [CONTRIBUTING.md](CONTRIBUTING.md) y ejecuta `bash verificar.sh`. El verificador comprueba pruebas de Python, dependencias y animaciones del visor. Parte de las integraciones se prueba con simulaciones. Las [pruebas de campo pendientes](docs/validacion.md) requieren equipos, cuentas o dispositivos reales.
 
